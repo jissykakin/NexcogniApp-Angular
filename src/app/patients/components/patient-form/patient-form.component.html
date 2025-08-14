@@ -1,0 +1,83 @@
+ <form
+  [formGroup]="patientForm"
+  (ngSubmit)="onSubmit()"
+  class="p-4 md:p-5">
+
+    <div class="grid gap-4 mb-4 grid-cols-8">
+        <div class="col-span-8 sm:col-span-2 row-span-4">
+            <label for="name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">DNI</label>
+            <img
+              [src]="null | patientImage "
+              alt="Temporal image"
+              class="w-full object-cover rounded-xl"
+            />
+            <input
+              type="file"
+              multiple
+              accept="image/*"
+              class="file-input file-input-bordered w-full mt-4"
+            />
+        </div>
+        <div class="col-span-6 sm:col-span-2">
+            <label for="dni" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">DNI</label>
+            <input
+            type="text" name="dni" id="dni"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+            placeholder="Escriba el DNI"
+            required=""
+            formControlName="dni"
+            [class.border-red-500]="patientForm.get('dni')?.errors ?? false"
+            >
+        </div>
+        <div class="col-span-6 sm:col-span-4">
+            <label for="name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Name</label>
+            <input
+            type="text" name="name" id="name"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+            placeholder="Escriba el Nombre" required=""
+            formControlName="name"
+            [class.border-red-500]="patientForm.get('name')?.errors ?? false"
+            >
+        </div>
+         <div class="col-span-6 sm:col-span-4">
+            <label for="email" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Email</label>
+            <input
+            type="text" name="email" id="email"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+            placeholder="Ingrese el email" required=""
+            formControlName="email"
+            [class.border-red-500]="patientForm.get('email')?.errors ?? false">
+        </div>
+        <div class="col-span-6 sm:col-span-2">
+            <label for="age" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Age</label>
+            <input
+            type="number" name="age" id="age"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+            placeholder="$2999" required=""
+            formControlName="age"
+            [class.border-red-500]="patientForm.get('age')?.errors ?? false">
+        </div>
+
+        <div class="col-span-6">
+            <label for="diagnosis" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Diagnostico</label>
+            <textarea id="diagnosis" rows="4"
+            class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            placeholder="Escriba el diagnostico"
+            formControlName="diagnosis"
+            [class.border-red-500]="patientForm.get('diagnosis')?.errors ?? false">
+            </textarea>
+        </div>
+    </div>
+   <div class="flex justify-end">
+     <button type="submit" class=" text-white inline-flex   items-center bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+        <svg class="me-1 -ms-1 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd"></path></svg>
+        Add new
+    </button>
+   </div>
+</form>
+
+@if (wasSaved()) {
+<div class="alert alert-success fixed bottom-4 right-4 w-80 animate-fadeIn">
+  <span>Datos actualizados correctamente</span>
+</div>
+}
